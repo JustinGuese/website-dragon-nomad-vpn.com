@@ -1,0 +1,205 @@
+---
+import { routeLabCopy } from '../lib/copy';
+import { modeOrder, modes, type Mode } from '../lib/modes';
+
+function formatRange(pair: [number, number], unit: string): string {
+  return pair[0] === pair[1] ? `${pair[0]}${unit}` : `${pair[0]}–${pair[1]}${unit}`;
+}
+
+const callBadgeClasses: Record<Mode['calls'], string> = {
+  freezes: 'border-signal/50 bg-signal/15 text-signal',
+  choppy: 'border-accent/50 bg-accent/15 text-accent',
+  clean: 'border-support/50 bg-support/15 text-support',
+};
+
+const hopX = [80, 240, 400, 560] as const;
+---
+
+<section id={routeLabCopy.id} class="border-t border-line bg-canvas-deep py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <header class="max-w-3xl">
+      <p class="font-mono text-xs uppercase tracking-widest text-accent">{routeLabCopy.eyebrow}</p>
+      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        {routeLabCopy.title}
+      </h2>
+      <p class="mt-3 text-base text-ink-soft sm:text-lg">{routeLabCopy.lead}</p>
+    </header>
+
+    <div data-route-lab class="mt-8 border border-line bg-canvas p-4 sm:p-6 lg:p-8">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div role="radiogroup" aria-label="Connection mode" class="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:flex-1">
+          {modeOrder.map((modeId, idx) => {
+            const mode = modes[modeId];
+            const isDefault = idx === 0;
+            return (
+              <button
+                type="button"
+                role="radio"
+                data-mode={mode.id}
+                aria-checked={isDefault ? 'true' : 'false'}
+                tabindex={isDefault ? 0 : -1}
+                class="flex min-h-[44px] cursor-pointer items-center gap-2.5 border border-line bg-canvas-deep px-3.5 py-2.5 text-left text-sm font-medium text-ink transition-colors hover:border-ink-faint"
+              >
+                <span class="font-mono text-xs text-ink-faint">0{idx + 1}</span>
+                <span>{mode.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          data-lab-run
+          class="lab-run-btn inline-flex min-h-[44px] cursor-pointer items-center justify-center border border-accent bg-accent px-5 py-2.5 text-sm font-bold text-canvas"
+        >
+          {routeLabCopy.runLabel}
+        </button>
+      </div>
+
+      <p data-lab-status aria-live="polite" class="mt-3 min-h-[1.25rem] font-mono text-xs text-ink-soft">
+        Ready — select a mode and send 60 simulated packets.
+      </p>
+
+      <div class="mt-5 space-y-6">
+        {modeOrder.map((modeId) => {
+          const mode = modes[modeId];
+          const badIdx = mode.hops.findIndex((h) => h.bad);
+          const isCleanRelay = mode.id === 'dragon';
+          return (
+            <article data-mode-panel={mode.id} class="border border-line bg-surface/40 p-4 sm:p-6">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-ink">{mode.label}</h3>
+                  <p class="mt-1 text-sm text-ink-soft">{mode.tagline}</p>
+                </div>
+                <span class:list={['inline-flex items-center border px-2.5 py-1 font-mono text-xs font-medium', callBadgeClasses[mode.calls]]}>
+                  {routeLabCopy.callLabels[mode.calls]}
+                </span>
+              </div>
+
+              <ol class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {mode.hops.map((hop, hIdx) => {
+                  const isRelayClean = isCleanRelay && (hop.kind === 'relay' || hop.kind === 'exit');
+                  return (
+                    <li
+                      class:list={[
+                        'border px-3 py-2.5',
+                        hop.bad
+                          ? 'border-signal bg-signal/10 text-ink'
+                          : isRelayClean
+                            ? 'border-support/50 bg-support/10 text-ink'
+                            : 'border-line bg-canvas/70 text-ink-soft',
+                      ]}
+                    >
+                      <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+                        <span class={hop.bad ? 'text-signal' : isRelayClean ? 'text-support' : 'text-ink-faint'}>
+                          Hop 0{hIdx + 1}
+                        </span>
+                        {hop.bad && <span class="text-signal">Loss</span>}
+                        {isRelayClean && <span class="text-support">Clean</span>}
+                      </div>
+                      <p class="mt-1 text-sm font-medium text-ink">{hop.label}</p>
+                    </li>
+                  );
+                })}
+              </ol>
+
+              <div class="mt-4 border border-line bg-canvas-deep p-3 sm:p-4">
+                <div class="mb-1 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink-faint">
+                  <span>Packet lane (60 packets)</span>
+                  <span data-lab-tally>
+                    {badIdx >= 0 ? 'Drops occur at congested ISP hop' : 'Clean path via Singapore relay'}
+                  </span>
+                </div>
+                <svg
+                  viewBox="0 0 640 84"
+                  class="block h-20 w-full overflow-hidden"
+                  role="img"
+                  aria-label={`Packet simulation lane for ${mode.label}`}
+                  data-lab-svg
+                >
+                  {badIdx >= 0 ? (
+                    <g>
+                      <line x1={hopX[0]} y1="42" x2={hopX[badIdx]} y2="42" stroke="var(--color-ink-faint)" stroke-width="2" />
+                      <line x1={hopX[badIdx]} y1="42" x2={hopX[3]} y2="42" stroke="var(--color-signal)" stroke-width="2" stroke-dasharray="6 6" />
+                    </g>
+                  ) : (
+                    <line x1={hopX[0]} y1="42" x2={hopX[3]} y2="42" stroke="var(--color-support)" stroke-width="2" />
+                  )}
+
+                  {mode.hops.map((hop, hIdx) => {
+                    const x = hopX[hIdx];
+                    const strokeColor = hop.bad ? 'var(--color-signal)' : isCleanRelay ? 'var(--color-support)' : 'var(--color-ink-soft)';
+                    return (
+                      <g>
+                        <circle cx={x} cy="42" r="7" fill="var(--color-canvas)" stroke={strokeColor} stroke-width="2.5" />
+                        <text x={x} y="72" text-anchor="middle" fill={hop.bad ? 'var(--color-signal)' : 'var(--color-ink-faint)'} class="font-mono text-[10px]">
+                          {hop.kind.toUpperCase()}
+                        </text>
+                      </g>
+                    );
+                  })}
+
+                  <g data-lab-packets></g>
+                </svg>
+              </div>
+
+              <dl class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div class="border border-line bg-canvas p-3">
+                  <dt class="font-mono text-xs uppercase tracking-wider text-ink-faint">{routeLabCopy.metricLabels.loss}</dt>
+                  <dd data-metric="loss" class:list={['mt-1 font-mono text-2xl font-bold', mode.lossPct[1] > 0 ? 'text-signal' : 'text-support']}>
+                    {formatRange(mode.lossPct, '%')}
+                  </dd>
+                </div>
+                <div class="border border-line bg-canvas p-3">
+                  <dt class="font-mono text-xs uppercase tracking-wider text-ink-faint">{routeLabCopy.metricLabels.rtt}</dt>
+                  <dd data-metric="rtt" class="mt-1 font-mono text-2xl font-bold text-ink">
+                    {formatRange(mode.rttMs, ' ms')}
+                  </dd>
+                </div>
+                <div class="border border-line bg-canvas p-3">
+                  <dt class="font-mono text-xs uppercase tracking-wider text-ink-faint">{routeLabCopy.metricLabels.down}</dt>
+                  <dd data-metric="down" class:list={['mt-1 font-mono text-2xl font-bold', mode.downMBs[0] < 0.1 ? 'text-signal' : 'text-support']}>
+                    {formatRange(mode.downMBs, ' MB/s')}
+                  </dd>
+                </div>
+              </dl>
+
+              <p class="mt-4 text-sm font-medium text-ink">{mode.verdict}</p>
+              <p class="mt-1 text-xs leading-relaxed text-ink-soft">{mode.note}</p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+
+    <p class="mt-4 text-xs leading-relaxed text-ink-faint">{routeLabCopy.footnote}</p>
+  </div>
+</section>
+
+<style>
+  [data-route-lab][data-js] [data-mode-panel][hidden] { display: none; }
+  [data-route-lab] [role='radio'][aria-checked='true'] {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface);
+    box-shadow: inset 0 2px 0 0 var(--color-accent);
+  }
+  .lab-run-btn {
+    box-shadow: 3px 3px 0 0 var(--color-ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  .lab-run-btn:hover:not(:disabled) {
+    background-color: var(--color-accent-bright);
+    box-shadow: 1px 1px 0 0 var(--color-ink);
+    transform: translate(2px, 2px);
+  }
+  .lab-run-btn:disabled { opacity: 0.7; cursor: wait; }
+  @media (prefers-reduced-motion: reduce) {
+    .lab-run-btn { transition: none; }
+    .lab-run-btn:hover:not(:disabled) { transform: none; }
+  }
+</style>
+
+<script>
+  import '../scripts/route-lab';
+</script>
