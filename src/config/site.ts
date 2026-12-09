@@ -41,7 +41,7 @@ export const site = defineSiteConfig({
   legalName: 'DataFortress.cloud GmbH',
   url: 'https://dragon-nomad-vpn.com',
   description:
-    'A custom Singapore-to-exit relay with TCP acceleration for remote workers on congested Southeast Asian routes. 7-day free trial, then €9.99/month.',
+    'A VPN engineered for digital nomads in Southeast Asia working with Europe and the US: a custom Singapore relay with TCP acceleration for congested routes. 7-day free trial, then €9.99/month.',
   locale: 'en_US',
   lang: 'en',
   privacyHref: '/privacy',

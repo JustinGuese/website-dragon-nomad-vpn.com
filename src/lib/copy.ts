@@ -10,6 +10,7 @@ export const navLinks = [
 export const heroCopy = {
   eyebrow: 'Da Nang · Southeast Asia → Europe & US',
   headline: 'Experiencing slow Teams connection or breaking connections?',
+  headlineEngineered: 'Engineered for digital nomads in Southeast Asia working with Europe & the US.',
   sub: `Free ${TRIAL_DAYS}-day trial, exit nodes in all European and American countries, ${PRICE.display}/${PRICE.period} after the trial.`,
   ctaLabel: `Start free for ${TRIAL_DAYS} days`,
   ctaHref: '#start',
@@ -240,3 +241,18 @@ export const footerCopy = {
     { label: 'Manage subscription', href: BILLING_PORTAL_URL },
   ],
 };
+
+export const speedBarsCopy = {
+  id: 'speed-heading',
+  eyebrow: 'Download speed from Da Nang',
+  title: 'Same line. Same evening. Very different speed.',
+  caption:
+    'Measured 30 Nov – 9 Dec 2026 on Viettel in Da Nang, evenings, TCP downloads on a clean local link.',
+  rows: [
+    { mode: 'dragon', label: 'Dragon Nomad', sub: 'Singapore relay + BBR', extra: '≈ 20 Mbit/s or more' },
+    { mode: 'commercial', label: 'Other VPN providers', sub: 'Same congested ISP route', extra: '15–27% packet loss' },
+    { mode: 'selfhosted', label: 'Self-hosted OpenVPN', sub: 'Nuremberg server', extra: '15–27% packet loss' },
+  ],
+  footnote:
+    'We did not benchmark a specific provider: the loss sits on your ISP’s route, before any VPN. One ISP, one city; uploads and UDP/QUIC are not accelerated.',
+} as const;

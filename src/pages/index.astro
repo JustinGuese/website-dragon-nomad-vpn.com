@@ -11,6 +11,7 @@ import NomadsSection from '../components/NomadsSection.astro';
 import PricingSection from '../components/PricingSection.astro';
 import ProblemSection from '../components/ProblemSection.astro';
 import RouteLab from '../components/RouteLab.astro';
+import SpeedBars from '../components/SpeedBars.astro';
 import { site } from '../config/site';
 import Site from '../layouts/Site.astro';
 import { cancelNoticeCopy, ctaBandCopy, faqCopy, heroCopy } from '../lib/copy';
@@ -42,11 +43,16 @@ import { cancelNoticeCopy, ctaBandCopy, faqCopy, heroCopy } from '../lib/copy';
 
   <HeroBlock
     eyebrow={heroCopy.eyebrow}
-    headline={heroCopy.headline}
     sub={heroCopy.sub}
     cta={{ label: heroCopy.ctaLabel, href: heroCopy.ctaHref, track: heroCopy.ctaTrack }}
     note={heroCopy.note}
   >
+    <Fragment slot="headline">
+      {heroCopy.headline}
+      <span class="mt-5 block text-[0.38em] font-bold leading-snug tracking-normal text-support">
+        {heroCopy.headlineEngineered}
+      </span>
+    </Fragment>
     <a
       slot="cta-secondary"
       href={heroCopy.secondaryHref}
@@ -57,6 +63,7 @@ import { cancelNoticeCopy, ctaBandCopy, faqCopy, heroCopy } from '../lib/copy';
     <HeroRoute />
   </HeroBlock>
 
+  <SpeedBars />
   <RouteLab />
   <ProblemSection />
   <HowSection />
