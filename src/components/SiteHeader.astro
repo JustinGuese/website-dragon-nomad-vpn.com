@@ -1,0 +1,175 @@
+---
+import { site } from '../config/site';
+import { navLinks } from '../lib/copy';
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="/" class="site-header__brand" aria-label={`${site.name} — Home`}>
+      <svg
+        class="site-header__mark"
+        viewBox="0 0 36 36"
+        width="32"
+        height="32"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect
+          x="1.5"
+          y="1.5"
+          width="33"
+          height="33"
+          rx="9"
+          fill="var(--color-canvas-deep)"
+          stroke="var(--color-line)"
+          stroke-width="1.25"
+        />
+        <path
+          d="M9 24.5C9.5 14 17.5 11.5 19.5 17.5C21.5 23.5 27.5 21 27.5 11.5"
+          stroke="var(--color-support)"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M12 26.5C15.5 27.5 22 25.5 23.5 19.5C24.5 15.5 22 10.5 16.5 10"
+          stroke="var(--color-accent)"
+          stroke-width="1.75"
+          stroke-linecap="round"
+        />
+        <circle cx="9" cy="24.5" r="2.2" fill="currentColor" />
+        <circle cx="19.5" cy="17.5" r="2.4" fill="var(--color-accent)" />
+        <circle cx="27.5" cy="11.5" r="2.2" fill="var(--color-support)" />
+      </svg>
+      <span class="site-header__wordmark">{site.name}</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Main navigation">
+      {navLinks.map((link) => (
+        <a href={link.href} class="site-header__link">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    max-width: 100%;
+    background-color: color-mix(in oklch, var(--color-canvas) 84%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .site-header__inner {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 0.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    max-width: 100%;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .site-header__brand:hover {
+    opacity: 0.88;
+  }
+
+  .site-header__mark {
+    flex-shrink: 0;
+    color: var(--color-ink);
+  }
+
+  .site-header__wordmark {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+
+  .site-header__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem 1rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .site-header__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.125rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+
+  .site-header__link:hover {
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 640px) {
+    .site-header__inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+      gap: 1.5rem;
+    }
+
+    .site-header__wordmark {
+      font-size: 1.1875rem;
+    }
+
+    .site-header__nav {
+      width: auto;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      gap: 1.5rem;
+    }
+
+    .site-header__link {
+      padding-inline: 0.25rem;
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-header__inner {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header__brand,
+    .site-header__link {
+      transition: none;
+    }
+  }
+</style>
