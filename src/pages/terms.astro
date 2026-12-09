@@ -1,6 +1,6 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
-import { PRICE, TRIAL_DAYS, store, site } from '../config/site';
+import { BILLING_PORTAL_URL, PRICE, TRIAL_DAYS, store, site } from '../config/site';
 ---
 
 <LegalPage
@@ -47,7 +47,7 @@ import { PRICE, TRIAL_DAYS, store, site } from '../config/site';
     <li><strong>During a paid billing cycle:</strong> Cancelling stops automatic renewal for subsequent months; your access remains active until the end of the current paid monthly period.</li>
   </ul>
   <p>
-    You can cancel through the Stripe billing management link in your receipt email or by contacting <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a> before your next renewal date.
+    You can cancel yourself at any time in the <a href={BILLING_PORTAL_URL} rel="noopener">Stripe customer portal</a> (log in with the email you used at checkout), or by contacting <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a> before your next renewal date.
   </p>
 
   <h2>6. EU Consumer Right of Withdrawal (Digital Services)</h2>

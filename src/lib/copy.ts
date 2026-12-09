@@ -1,4 +1,4 @@
-import { PRICE, PRODUCT_SLUG, TRIAL_DAYS, store } from '../config/site';
+import { BILLING_PORTAL_URL, PRICE, PRODUCT_SLUG, TRIAL_DAYS, store } from '../config/site';
 
 export const navLinks = [
   { label: 'Route Lab', href: '/#route-lab' },
@@ -222,7 +222,7 @@ export const thanksCopy = {
   lede: 'Your Stripe receipt and billing details are on their way to your email.',
   rows: [
     { label: 'Plan', value: `Dragon Nomad VPN — ${TRIAL_DAYS}-day free trial, then ${PRICE.display}/${PRICE.period}` },
-    { label: 'Receipt & billing', value: 'Sent directly by Stripe. Cancel anytime.' },
+    { label: 'Receipt & billing', value: 'Sent directly by Stripe. Cancel anytime in the customer portal (link in the footer).' },
     { label: 'Support', value: store.supportEmail },
   ],
   homeLabel: 'Back to home',
@@ -237,5 +237,6 @@ export const footerCopy = {
     { label: 'Privacy', href: '/privacy' },
     { label: 'Terms', href: '/terms' },
     { label: 'Cookies', href: '/cookies' },
+    { label: 'Manage subscription', href: BILLING_PORTAL_URL },
   ],
 };

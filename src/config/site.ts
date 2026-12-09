@@ -18,6 +18,9 @@ export const PRICE = {
 } as const;
 
 export const TRIAL_DAYS = 7;
+
+/** Stripe-hosted customer portal login: self-serve cancel, invoices, payment method. */
+export const BILLING_PORTAL_URL = 'https://billing.stripe.com/p/login/eVq14m5Xm5Ot7jlcZK28800';
 export const PRODUCT_SLUG = 'monthly';
 
 export const store = {
@@ -42,7 +45,7 @@ export const site = defineSiteConfig({
   locale: 'en_US',
   lang: 'en',
   privacyHref: '/privacy',
-  ogImage: '/og-image.svg',
+  ogImage: '/og-image.png',
   ga4Id: import.meta.env.PUBLIC_GA4_ID || undefined,
   metaPixelId: import.meta.env.PUBLIC_META_PIXEL_ID || undefined,
 });
