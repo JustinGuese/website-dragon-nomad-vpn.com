@@ -1,0 +1,83 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { PRICE, TRIAL_DAYS, store, site } from '../config/site';
+---
+
+<LegalPage
+  title="Terms of Service"
+  description={`Terms governing the ${site.name} monthly digital VPN subscription, ${TRIAL_DAYS}-day free trial, Stripe billing, cancellation, and EU consumer withdrawal rights.`}
+  lastUpdated="December 2026"
+>
+  <p>
+    Welcome to {site.name}. These Terms of Service ("Terms") govern your access to {site.url} and your subscription to the {site.name} digital VPN service. By starting a trial or subscribing, you agree to these Terms.
+  </p>
+
+  <h2>1. Service Provider</h2>
+  <p>
+    {site.name} is operated by {store.legal.entity}, {store.legal.address}, {store.legal.country} (contact: <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>). Throughout these Terms, "we", "us", and "our" refer to {store.legal.entity}.
+  </p>
+
+  <h2>2. Digital VPN Service &amp; Technical Scope</h2>
+  <p>
+    {site.name} is a digital subscription service providing encrypted routing through a Singapore relay to exit nodes across European and American countries, combined with server-side BBR TCP acceleration on the exit server.
+  </p>
+  <p>
+    <strong>Service boundaries:</strong> Server-side BBR acceleration applies to TCP downloads only; uploads and UDP/QUIC traffic (including some video calls) are not accelerated by BBR. Actual throughput and latency depend on your local connection (such as Ethernet vs. weak Wi-Fi) and your ISP's route. While your IP address is hidden behind the exit server, on-device factors such as browser timezone, language, geolocation permissions, and logged-in accounts remain outside a VPN's control.
+  </p>
+
+  <h2>3. Subscription, {TRIAL_DAYS}-Day Free Trial &amp; Pricing</h2>
+  <p>
+    New subscriptions begin with a <strong>{TRIAL_DAYS}-day free trial</strong>. Unless you cancel before the end of the {TRIAL_DAYS}-day trial period, your subscription automatically converts into a recurring monthly subscription at <strong>{PRICE.display}/{PRICE.period}</strong> (EUR), billed monthly in advance.
+  </p>
+  <p>
+    We reserve the right to update subscription pricing for future billing periods with reasonable advance notice before the next renewal takes effect.
+  </p>
+
+  <h2>4. Payment Processing (Stripe)</h2>
+  <p>
+    All checkout, trial setup, and recurring subscription payments are processed securely via <strong>Stripe</strong> on Stripe's hosted checkout and billing pages. By submitting payment details, you authorize Stripe to charge {PRICE.display}/{PRICE.period} after the {TRIAL_DAYS}-day trial unless cancelled beforehand, and you represent that you are authorized to use the selected payment method.
+  </p>
+
+  <h2>5. Cancellation Policy ("Cancel Anytime")</h2>
+  <p>
+    You may cancel your subscription at any time without lock-in:
+  </p>
+  <ul>
+    <li><strong>During the {TRIAL_DAYS}-day free trial:</strong> Cancelling before the trial period expires ends the subscription immediately at the close of the trial with no {PRICE.display} charge.</li>
+    <li><strong>During a paid billing cycle:</strong> Cancelling stops automatic renewal for subsequent months; your access remains active until the end of the current paid monthly period.</li>
+  </ul>
+  <p>
+    You can cancel through the Stripe billing management link in your receipt email or by contacting <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a> before your next renewal date.
+  </p>
+
+  <h2>6. EU Consumer Right of Withdrawal (Digital Services)</h2>
+  <p>
+    If you are a consumer in the European Union or EEA, you have a statutory <strong>14-day right of withdrawal</strong> from distance contracts for digital services without giving any reason. To exercise this right, inform us ({store.legal.entity}, {store.legal.address}, {store.legal.country}, email: <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>) of your decision by an unequivocal statement (for example, by email) within 14 days of concluding the contract.
+  </p>
+  <p>
+    <strong>Immediate start of service:</strong> When you subscribe and request that we begin providing access to {site.name} immediately during the 14-day withdrawal period, you acknowledge that if you later exercise your right of withdrawal, you owe a proportionate amount corresponding to the service already provided up to the point you notified us of withdrawal (for the {TRIAL_DAYS}-day free trial, the proportionate fee is €0.00). Your right of withdrawal expires once the service for a billing period has been fully performed after your express request and acknowledgement.
+  </p>
+
+  <h2>7. Acceptable Use</h2>
+  <p>
+    You agree not to use {site.name} for unlawful activity, unauthorized network scanning, denial-of-service attacks, spam, copyright infringement, or actions that disrupt our Singapore relay, exit nodes, or other users. We may suspend or terminate access if abusive or unlawful use is detected.
+  </p>
+
+  <h2>8. Intellectual Property &amp; Liability</h2>
+  <p>
+    All website content, code, branding, and relay configurations remain the property of {store.legal.entity} or its licensors. We provide the digital service with reasonable care, without promising uninterrupted availability on every external network. Statutory liability under German law for intent, gross negligence, injury to life, body, or health, and mandatory product liability remains unaffected; for slight negligence, liability is limited to foreseeable, contract-typical damages arising from breach of essential contractual duties.
+  </p>
+
+  <h2>9. Governing Law</h2>
+  <p>
+    These Terms are governed by the laws of the Federal Republic of Germany, excluding conflict-of-law rules. If you act as a consumer, this choice of law does not deprive you of the mandatory consumer protection rules of your country of habitual residence.
+  </p>
+
+  <h2>10. Contact</h2>
+  <address>
+    {store.legal.entity}<br />
+    {store.legal.address}<br />
+    {store.legal.country}<br />
+    Email: <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>
+  </address>
+</LegalPage>

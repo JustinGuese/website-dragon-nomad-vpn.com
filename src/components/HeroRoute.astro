@@ -1,0 +1,205 @@
+---
+import { heroCopy } from '../lib/copy';
+
+const { aside } = heroCopy;
+const [originNode, relayNode, exitNode] = aside.nodes;
+const relayPath = 'M 56 76 C 88 154, 138 192, 200 192 C 266 192, 324 142, 364 66';
+---
+
+<figure class="hero-route" aria-label={aside.title}>
+  <div class="hero-route__head">
+    <span class="hero-route__title">{aside.title}</span>
+    <span class="hero-route__pulse" aria-hidden="true"></span>
+  </div>
+
+  <p class="sr-only">{aside.nodes.join(' → ')}</p>
+
+  <div class="hero-route__stage" aria-hidden="true">
+    <svg class="hero-route__svg" viewBox="0 0 420 248" fill="none" role="presentation">
+      <line x1="24" y1="74" x2="396" y2="74" stroke="var(--color-line)" stroke-width="1" opacity="0.3" />
+      <line x1="24" y1="142" x2="396" y2="142" stroke="var(--color-line)" stroke-width="1" opacity="0.25" />
+      <line x1="200" y1="20" x2="200" y2="228" stroke="var(--color-line)" stroke-width="1" opacity="0.25" />
+
+      <!-- Direct ISP ghost route (congested / lossy) -->
+      <path d="M 56 76 Q 210 44 364 66" stroke="var(--color-signal)" stroke-width="2" stroke-dasharray="5 6" opacity="0.6" />
+      <g transform="translate(216 57)">
+        <circle r="11" fill="var(--color-signal)" opacity="0.16" />
+        <path d="M -4 -4 L 4 4 M 4 -4 L -4 4" stroke="var(--color-signal)" stroke-width="2" stroke-linecap="round" />
+      </g>
+      <circle class="pkt-drop pkt-drop--1" cx="56" cy="76" r="3.5" fill="var(--color-signal)" />
+      <circle class="pkt-drop pkt-drop--2" cx="56" cy="76" r="3.5" fill="var(--color-signal)" />
+      <circle class="pkt-drop pkt-drop--3" cx="56" cy="76" r="3.5" fill="var(--color-signal)" />
+
+      <!-- Singapore relay ribbon aura + clean track + flowing jade packets -->
+      <path d={relayPath} stroke="var(--color-support)" stroke-width="12" stroke-linecap="round" opacity="0.12" />
+      <path d={relayPath} stroke="var(--color-support)" stroke-width="2.5" stroke-linecap="round" opacity="0.88" />
+      <path class="pkt-relay-stream" d={relayPath} stroke="var(--color-support-bright)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="1 27" />
+
+      <!-- Route nodes -->
+      <g>
+        <circle cx="56" cy="76" r="6" fill="var(--color-canvas)" stroke="var(--color-ink)" stroke-width="2.5" />
+        <text x="52" y="52" text-anchor="start" class="hero-route__node-label">{originNode}</text>
+      </g>
+      <g>
+        <circle cx="200" cy="192" r="12" fill="var(--color-support)" opacity="0.18" />
+        <circle cx="200" cy="192" r="6.5" fill="var(--color-support)" stroke="var(--color-canvas)" stroke-width="2" />
+        <text x="200" y="222" text-anchor="middle" class="hero-route__node-label hero-route__node-label--relay">{relayNode}</text>
+      </g>
+      <g>
+        <circle cx="364" cy="66" r="6" fill="var(--color-canvas)" stroke="var(--color-support)" stroke-width="2.5" />
+        <text x="368" y="42" text-anchor="end" class="hero-route__node-label">{exitNode}</text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="hero-route__legend">
+    <div class="hero-route__legend-item">
+      <span class="hero-route__swatch hero-route__swatch--signal" aria-hidden="true"></span>
+      <span>{aside.directLabel}</span>
+    </div>
+    <div class="hero-route__legend-item">
+      <span class="hero-route__swatch hero-route__swatch--support" aria-hidden="true"></span>
+      <span>{aside.relayLabel}</span>
+    </div>
+  </figcaption>
+</figure>
+
+<style>
+  .hero-route {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: linear-gradient(165deg, var(--color-surface) 0%, var(--color-canvas-deep) 100%);
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 18px 40px -24px var(--color-canvas-deep);
+  }
+
+  .hero-route__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid color-mix(in oklch, var(--color-line) 75%, transparent);
+  }
+
+  .hero-route__title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+
+  .hero-route__pulse {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background-color: var(--color-support);
+    animation: route-pulse 2.2s ease-in-out infinite;
+  }
+
+  .hero-route__stage {
+    margin-top: 0.75rem;
+    width: 100%;
+  }
+
+  .hero-route__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-route__node-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--color-ink);
+  }
+
+  .hero-route__node-label--relay {
+    fill: var(--color-support);
+  }
+
+  .pkt-relay-stream {
+    stroke-dashoffset: 0;
+    animation: relay-flow 1.35s linear infinite;
+  }
+
+  .pkt-drop {
+    opacity: 0;
+    animation: packet-drop 2.7s cubic-bezier(0.32, 0, 0.67, 0.25) infinite;
+  }
+
+  .pkt-drop--2 { animation-delay: 0.9s; }
+  .pkt-drop--3 { animation-delay: 1.8s; }
+
+  .hero-route__legend {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in oklch, var(--color-line) 75%, transparent);
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .hero-route__legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--color-ink-soft);
+    min-width: 0;
+  }
+
+  .hero-route__swatch {
+    width: 0.875rem;
+    height: 0.2rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+  }
+
+  .hero-route__swatch--signal { background-color: var(--color-signal); }
+  .hero-route__swatch--support { background-color: var(--color-support); }
+
+  @keyframes relay-flow {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -28; }
+  }
+
+  @keyframes packet-drop {
+    0% { transform: translate(0px, 0px); opacity: 0; }
+    12% { transform: translate(22px, -5px); opacity: 1; }
+    52% { transform: translate(152px, -19px); opacity: 1; }
+    68% { transform: translate(164px, -10px); opacity: 0.85; }
+    100% { transform: translate(172px, 34px); opacity: 0; }
+  }
+
+  @keyframes route-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  @media (min-width: 640px) {
+    .hero-route { padding: 1.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-route__pulse,
+    .pkt-relay-stream,
+    .pkt-drop {
+      animation: none;
+    }
+
+    .pkt-drop--1 { transform: translate(128px, -17px); opacity: 0.9; }
+    .pkt-drop--2 { transform: translate(162px, 10px); opacity: 0.65; }
+    .pkt-drop--3 { transform: translate(168px, 26px); opacity: 0.35; }
+  }
+</style>

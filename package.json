@@ -1,0 +1,26 @@
+{
+  "name": "dragon-nomad-vpn",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Dragon Nomad VPN — Singapore-to-exit relay with TCP acceleration for remote workers on congested Southeast Asian routes.",
+  "homepage": "https://dragon-nomad-vpn.com/",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/bricolage-grotesque": "^5.0.0",
+    "@fontsource-variable/instrument-sans": "^5.0.0",
+    "@fontsource-variable/jetbrains-mono": "^5.0.0",
+    "@justinguese/astro-kit": "^0.6.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.1.6",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

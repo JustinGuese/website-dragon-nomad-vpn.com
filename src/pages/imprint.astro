@@ -1,0 +1,49 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { store, site } from '../config/site';
+---
+
+<LegalPage
+  title="Imprint / Legal Notice"
+  description={`Legal notice, operator identification, and corporate disclosure for ${site.name} under § 5 DDG.`}
+  lastUpdated="December 2026"
+>
+  <h2>Information According to § 5 DDG</h2>
+  <p>
+    This website ({site.url}) and the {site.name} digital subscription service are operated by:
+  </p>
+
+  <address>
+    <strong>{store.legal.entity}</strong><br />
+    {store.legal.address}<br />
+    {store.legal.country}
+  </address>
+
+  <h2>Representation &amp; Registration</h2>
+  <ul>
+    <li><strong>Managing Director:</strong> {store.legal.representative}</li>
+    <li><strong>Register Court:</strong> {store.legal.registerCourt}</li>
+    <li><strong>Registration Number:</strong> {store.legal.registerNumber}</li>
+    <li><strong>VAT ID:</strong> {store.legal.vatId}</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>
+    Email: <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>
+  </p>
+
+  <h2>Consumer Dispute Resolution</h2>
+  <p>
+    We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.
+  </p>
+
+  <h2>Liability for Content</h2>
+  <p>
+    As a service provider, we are responsible for our own content on these pages under general statutory laws. While we strive to keep the information on this site accurate and up to date, we cannot assume liability for temporary inaccuracies or incompleteness.
+  </p>
+
+  <h2>Liability for External Links</h2>
+  <p>
+    Our website may contain links to external third-party websites over whose content we have no influence. We cannot accept responsibility for such external content; the respective operator of the linked pages is responsible for their content.
+  </p>
+</LegalPage>

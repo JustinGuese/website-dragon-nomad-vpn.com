@@ -1,0 +1,77 @@
+---
+import SectionHeader from '@justinguese/astro-kit/SectionHeader.astro';
+import { howCopy } from '../lib/copy';
+---
+<section id={howCopy.id} aria-labelledby="how-heading" class="bg-canvas border-t border-line py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeader
+      id="how-heading"
+      eyebrow={howCopy.eyebrow}
+      title={howCopy.title}
+      lead={howCopy.lead}
+      size="md"
+    />
+
+    <ol class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {howCopy.steps.map((step) => (
+        <li class="flex flex-col border border-line bg-surface p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+            <span class="border border-line bg-canvas-deep px-2.5 py-1 font-mono text-xs font-semibold text-support tabular-nums">
+              {step.num}
+            </span>
+            <span class="font-mono text-xs text-support tabular-nums">
+              {step.metric}
+            </span>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-bold leading-snug text-ink">
+            {step.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
+            {step.body}
+          </p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-10 border border-line bg-canvas-deep p-6 sm:p-8">
+      <div class="flex items-center gap-3">
+        <svg
+          class="h-5 w-5 shrink-0 text-support"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="square"
+          stroke-linejoin="miter"
+          aria-hidden="true"
+        >
+          <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <h3 class="font-display text-lg font-bold text-ink sm:text-xl">
+          {howCopy.privacyTitle}
+        </h3>
+      </div>
+
+      <ul class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {howCopy.privacyChecks.map((check, index) => {
+          const isDeviceCaveat = index === howCopy.privacyChecks.length - 1;
+          return (
+            <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
+              <span
+                class:list={[
+                  'mt-0.5 shrink-0 font-mono text-xs font-semibold tabular-nums',
+                  isDeviceCaveat ? 'text-signal' : 'text-support',
+                ]}
+                aria-hidden="true"
+              >
+                0{index + 1}
+              </span>
+              <span>{check}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,117 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { CONSENT_REOPEN_ATTR } from '@justinguese/astro-kit/lib/consent';
+import { site } from '../config/site';
+---
+
+<LegalPage
+  title="Cookies & Storage"
+  description={`Overview of browser storage and cookies used on ${site.name} and how to manage or withdraw your consent preferences.`}
+  lastUpdated="December 2026"
+>
+  <p>
+    {site.name} keeps browser storage minimal. Essential storage remembers your consent choice and initial referral context for checkout, while optional advertising and measurement cookies (Meta Pixel and Google Analytics GA4) are only loaded if configured and only after you explicitly click "Accept all" in the cookie banner.
+  </p>
+
+  <div class="cookie-actions">
+    <button
+      type="button"
+      class="cookie-reopen-btn"
+      {...{ [CONSENT_REOPEN_ATTR]: '' }}
+    >
+      Manage cookie settings
+    </button>
+  </div>
+
+  <h2>What Is Stored</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Name / Key</th>
+        <th scope="col">Storage</th>
+        <th scope="col">Category</th>
+        <th scope="col">Purpose &amp; When Set</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>cookie-consent</code></td>
+        <td><code>localStorage</code></td>
+        <td>Necessary</td>
+        <td>Stores your cookie banner choice (<code>true</code> or <code>false</code>) so we remember whether you accepted or declined optional scripts.</td>
+      </tr>
+      <tr>
+        <td><code>df_attribution</code></td>
+        <td><code>localStorage</code></td>
+        <td>Necessary / Functional</td>
+        <td>Stores first-touch UTM parameters, click ID, referrer, and timestamp so checkout sessions carry accurate referral context.</td>
+      </tr>
+      <tr>
+        <td><code>dn_pending_purchase</code></td>
+        <td><code>sessionStorage</code></td>
+        <td>Optional (Checkout dedup)</td>
+        <td>Temporarily stores your checkout <code>eventId</code> across the Stripe redirect so the confirmation page can deduplicate the conversion if you accepted optional cookies; removed immediately after reading.</td>
+      </tr>
+      <tr>
+        <td><code>_fbp</code>, <code>_fbc</code></td>
+        <td>Cookie</td>
+        <td>Optional (Advertising)</td>
+        <td>Meta Pixel identifiers for ad conversion measurement. Stored only if Meta Pixel is configured and only after you click "Accept all".</td>
+      </tr>
+      <tr>
+        <td><code>_ga*</code></td>
+        <td>Cookie</td>
+        <td>Optional (Measurement)</td>
+        <td>Google Analytics (GA4) identifiers for aggregate site usage measurement. Stored only if GA4 is configured and only after you click "Accept all".</td>
+      </tr>
+      <tr>
+        <td>Stripe cookies</td>
+        <td>Cookie (third-party)</td>
+        <td>Payment checkout</td>
+        <td>When you proceed to start your 7-day trial, Stripe sets its own cookies on Stripe's hosted checkout page for payment processing and fraud prevention.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Changing or Withdrawing Consent</h2>
+  <p>
+    You can reopen the cookie consent banner at any time using the <strong>Manage cookie settings</strong> button above or the <strong>Cookie settings</strong> button in the footer. If you withdraw consent after previously accepting, existing optional tracker cookies (<code>_ga*</code>, <code>_fbp</code>, <code>_fbc</code>) are cleared and those scripts will not load on subsequent page views.
+  </p>
+  <p>
+    For full details on how we handle personal data, see our <a href="/privacy">Privacy Policy</a>.
+  </p>
+</LegalPage>
+
+<style>
+  .cookie-actions {
+    margin: 1.5rem 0 2rem;
+  }
+
+  .cookie-reopen-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-canvas);
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .cookie-reopen-btn:hover {
+    background-color: var(--color-accent-bright);
+    border-color: var(--color-accent-bright);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cookie-reopen-btn {
+      transition: none;
+    }
+  }
+</style>

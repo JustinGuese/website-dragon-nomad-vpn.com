@@ -1,0 +1,121 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { FUNNEL_API, store, site } from '../config/site';
+---
+
+<LegalPage
+  title="Privacy Policy"
+  description={`How ${site.name} handles personal data under the GDPR, including hosting, checkout, Stripe billing, relay scope, optional analytics, and your rights.`}
+  lastUpdated="December 2026"
+>
+  <p>
+    This Privacy Policy explains how {store.legal.entity} ("{site.name}", "we", "us", or "our") processes personal data under the General Data Protection Regulation (GDPR, Art. 13) when you visit {site.url} or start a {site.name} digital subscription.
+  </p>
+
+  <h2>1. Data Controller</h2>
+  <address>
+    <strong>{store.legal.entity}</strong><br />
+    Represented by: {store.legal.representative}<br />
+    {store.legal.address}<br />
+    {store.legal.country}<br />
+    Email: <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>
+  </address>
+
+  <h2>2. Hosting &amp; Technical Infrastructure</h2>
+  <ul>
+    <li>
+      <strong>Static Hosting (GitHub Pages):</strong> This website is hosted as static pages on GitHub Pages, operated by GitHub, Inc. (USA). When you request our pages, GitHub Pages processes your IP address and standard HTTP request metadata to deliver the site and maintain operational security.
+    </li>
+    <li>
+      <strong>Funnel API Infrastructure ({FUNNEL_API}):</strong> Checkout initiation requests are handled by our DataFortress funnel API on <code>ecommerce-api.datafortress.cloud</code>, routed through Cloudflare for network protection and TLS termination.
+    </li>
+    <li>
+      <strong>Self-Hosted Fonts:</strong> All fonts on this site are bundled and served locally. Your browser makes no requests to external font providers when loading our pages.
+    </li>
+  </ul>
+
+  <h2>3. Checkout, Subscription &amp; Attribution Data</h2>
+  <p>
+    When you start a free trial or subscription checkout, our frontend sends a session request to <code>ecommerce-api.datafortress.cloud</code> containing:
+  </p>
+  <ul>
+    <li>Site identifier and selected plan (<code>dragonnomad</code>, <code>monthly</code>)</li>
+    <li>Generated checkout/event identifier (<code>event_id</code>)</li>
+    <li>Page URL (<code>page</code>) and cookie consent status (<code>ads_consent</code>)</li>
+    <li>First-touch attribution parameters stored locally, if present (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>, <code>utm_term</code>, <code>ad_click_id</code>, <code>referrer</code>, <code>first_seen</code>)</li>
+    <li>Meta browser/click identifiers (<code>_fbp</code> and <code>_fbc</code>), if present</li>
+    <li>IP address and browser User-Agent from the HTTP request</li>
+  </ul>
+  <p>
+    Your email address, payment method, and billing details are collected directly on <strong>Stripe</strong>'s hosted checkout page to create and manage your 7-day free trial and €9.99/month subscription. Stripe sends us your email address and subscription/payment confirmation so we can provision access and handle billing support.
+  </p>
+  <p>
+    If you contact us at <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>, we process your email address and message content to respond to your request.
+  </p>
+
+  <h2>4. VPN Relay &amp; Traffic Handling Scope</h2>
+  <p>
+    When you route traffic through {site.name}, your packets pass through our Singapore relay to an exit node. The Singapore relay forwards encrypted packets onward without holding encryption keys and never sees packet contents. Websites you visit see the exit server's IP address rather than your real IP address, and DNS queries resolve through Cloudflare rather than your ISP.
+  </p>
+  <p>
+    A VPN hides your IP address from destination sites, but it cannot conceal traits on your own device: browser timezone and language, geolocation permissions granted to websites, and logged-in accounts remain outside a VPN's scope.
+  </p>
+
+  <h2>5. Recipients &amp; International Data Transfers</h2>
+  <ul>
+    <li>
+      <strong>Stripe (Payment Processor):</strong> Processes your email address, billing details, and payment method on Stripe's hosted checkout to manage your trial, recurring €9.99/month payments, receipts, and cancellations.
+    </li>
+    <li>
+      <strong>GitHub, Inc. (Static Hosting):</strong> Serves the static website via GitHub Pages.
+    </li>
+    <li>
+      <strong>Cloudflare &amp; DataFortress Infrastructure:</strong> Routes and operates the <code>ecommerce-api.datafortress.cloud</code> checkout API.
+    </li>
+    <li>
+      <strong>Email Service Provider:</strong> Delivers support correspondence sent to and from <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>.
+    </li>
+  </ul>
+  <p>
+    Where GitHub, Cloudflare, Stripe, Meta, or Google process personal data in the USA, transfers rely on the EU-US Data Privacy Framework or the European Commission's Standard Contractual Clauses.
+  </p>
+
+  <h2>6. Consent-Based Measurement &amp; Advertising</h2>
+  <p>
+    <strong>Meta Pixel</strong> and <strong>Google Analytics (GA4)</strong> are only loaded if configured and <strong>only after</strong> you explicitly click "Accept all" in our cookie banner (legal basis: your consent under <strong>Art. 6(1)(a) GDPR</strong>). If you decline or leave the banner undecided, neither script loads. You can withdraw or change your choice anytime on our <a href="/cookies">Cookies</a> page.
+  </p>
+  <ul>
+    <li>
+      <strong>Meta Pixel &amp; Conversions API:</strong> Only after explicit consent (when configured), the Meta Pixel sets <code>_fbp</code> / <code>_fbc</code> cookies to measure ad conversions. When you start checkout or subscribe, our funnel API may also forward the deduplicated conversion event (using your <code>event_id</code>, <code>_fbp</code>, <code>_fbc</code>, IP address, User-Agent, and hashed customer data where applicable) to Meta Platforms.
+    </li>
+    <li>
+      <strong>Google Analytics (GA4):</strong> Only after explicit consent (when configured), GA4 loads and may set <code>_ga*</code> cookies to measure aggregate page usage.
+    </li>
+  </ul>
+
+  <h2>7. Legal Bases &amp; Retention</h2>
+  <ul>
+    <li><strong>Art. 6(1)(b) GDPR (Contract):</strong> Creating checkout sessions, administering your 7-day trial and €9.99/month subscription, and providing the VPN service.</li>
+    <li><strong>Art. 6(1)(c) GDPR (Legal obligation):</strong> Retaining invoicing and accounting records for up to <strong>10 years</strong> under German commercial and tax law (<strong>§ 147 AO</strong> / <strong>§ 257 HGB</strong>).</li>
+    <li><strong>Art. 6(1)(f) GDPR (Legitimate interests):</strong> Operating a reliable site, securing the funnel API, and preventing fraud or abuse.</li>
+    <li><strong>Art. 6(1)(a) GDPR (Consent):</strong> Loading optional Meta Pixel or GA4 measurement after explicit cookie consent.</li>
+  </ul>
+  <p>
+    Technical and checkout session records are kept only as long as necessary for operations, security, and statutory retention duties.
+  </p>
+
+  <h2>8. Your Rights &amp; Supervisory Authority</h2>
+  <p>Under the GDPR, you have the right to:</p>
+  <ul>
+    <li><strong>Access</strong> your personal data (Art. 15 GDPR)</li>
+    <li><strong>Rectification</strong> of inaccurate personal data (Art. 16 GDPR)</li>
+    <li><strong>Erasure</strong> of your personal data (Art. 17 GDPR)</li>
+    <li><strong>Restriction</strong> of processing (Art. 18 GDPR)</li>
+    <li><strong>Data portability</strong> (Art. 20 GDPR)</li>
+    <li><strong>Object</strong> to processing based on legitimate interests (Art. 21 GDPR)</li>
+    <li><strong>Withdraw consent</strong> at any time with effect for the future (Art. 7(3) GDPR)</li>
+  </ul>
+  <p>
+    To exercise any of these rights, email <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>. You also have the right to lodge a complaint with a supervisory authority, such as the <strong>Bavarian Data Protection Authority (BayLDA — Bayerisches Landesamt für Datenschutzaufsicht)</strong>.
+  </p>
+</LegalPage>

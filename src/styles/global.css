@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "@justinguese/astro-kit/styles/tokens.css";
+@import "@justinguese/astro-kit/styles/prose.css";
+
+/* ============================================================================
+   Dragon Nomad VPN — "Night-market monsoon-dusk"
+   OKLCH only; zero hex/rgb literals anywhere in src/.
+   ========================================================================= */
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-canvas: oklch(0.17 0.03 258);
+  --color-canvas-deep: oklch(0.14 0.03 258);
+  --color-surface: oklch(0.22 0.035 258);
+
+  --color-ink: oklch(0.96 0.01 90);
+  --color-ink-soft: oklch(0.78 0.02 250);
+  --color-ink-faint: oklch(0.60 0.03 250);
+  --color-line: oklch(0.32 0.03 258);
+
+  /* The one CTA colour: saturated saffron */
+  --color-accent: oklch(0.83 0.16 85);
+  --color-accent-bright: oklch(0.89 0.15 90);
+  --color-accent-pale: oklch(0.30 0.06 85);
+
+  /* Vermillion = packet loss / bad hop */
+  --color-signal: oklch(0.66 0.21 28);
+
+  /* Jade = clean path */
+  --color-support: oklch(0.80 0.14 170);
+  --color-support-bright: oklch(0.86 0.14 170);
+
+  --color-premium: oklch(0.83 0.16 85);
+  --color-premium-bright: oklch(0.89 0.15 90);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-canvas);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.625rem 1rem;
+  background-color: var(--color-accent);
+  color: var(--color-canvas);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-220%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skip-link {
+    transition: none;
+  }
+}
+
+/* Keep the kit cookie banner compact on narrow mobile viewports */
+@media (max-width: 639px) {
+  #df-cookie-banner {
+    padding-block: 0.85rem calc(env(safe-area-inset-bottom) + 0.85rem);
+  }
+  #df-cookie-banner .df-banner__inner {
+    gap: 0.75rem;
+  }
+  #df-cookie-banner .df-banner__actions {
+    flex-direction: row;
+  }
+  #df-cookie-banner .df-btn {
+    flex: 1;
+    min-height: 44px;
+    padding-inline: 0.75rem;
+  }
+}
