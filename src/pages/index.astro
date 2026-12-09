@@ -1,0 +1,126 @@
+---
+import CtaBand from '@justinguese/astro-kit/CtaBand.astro';
+import FaqBlock from '@justinguese/astro-kit/FaqBlock.astro';
+import HeroBlock from '@justinguese/astro-kit/HeroBlock.astro';
+import SectionHeader from '@justinguese/astro-kit/SectionHeader.astro';
+
+import HeroRoute from '../components/HeroRoute.astro';
+import HowSection from '../components/HowSection.astro';
+import LimitsSection from '../components/LimitsSection.astro';
+import NomadsSection from '../components/NomadsSection.astro';
+import PricingSection from '../components/PricingSection.astro';
+import ProblemSection from '../components/ProblemSection.astro';
+import RouteLab from '../components/RouteLab.astro';
+import { site } from '../config/site';
+import Site from '../layouts/Site.astro';
+import { cancelNoticeCopy, ctaBandCopy, faqCopy, heroCopy } from '../lib/copy';
+---
+<Site
+  title={`${site.name} — Clean route via Singapore`}
+  description={site.description}
+>
+  <div
+    id="checkout-cancel-notice"
+    role="status"
+    hidden
+    class="border-b border-signal/50 bg-surface px-4 py-3 text-sm text-ink"
+  >
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 sm:px-2">
+      <p class="flex items-center gap-2.5 text-ink-soft">
+        <span class="h-2 w-2 shrink-0 bg-signal" aria-hidden="true"></span>
+        <span>{cancelNoticeCopy.message}</span>
+      </p>
+      <button
+        type="button"
+        id="dismiss-cancel-notice"
+        class="shrink-0 cursor-pointer border border-line px-3 py-1 font-mono text-xs text-ink transition-colors hover:border-ink"
+      >
+        {cancelNoticeCopy.dismissLabel}
+      </button>
+    </div>
+  </div>
+
+  <HeroBlock
+    eyebrow={heroCopy.eyebrow}
+    headline={heroCopy.headline}
+    sub={heroCopy.sub}
+    cta={{ label: heroCopy.ctaLabel, href: heroCopy.ctaHref, track: heroCopy.ctaTrack }}
+    note={heroCopy.note}
+  >
+    <a
+      slot="cta-secondary"
+      href={heroCopy.secondaryHref}
+      class="mt-4 inline-flex min-h-[44px] items-center font-mono text-sm font-semibold text-support underline decoration-support/50 underline-offset-4 transition-colors hover:text-support-bright"
+    >
+      {heroCopy.secondaryLabel}
+    </a>
+    <HeroRoute />
+  </HeroBlock>
+
+  <RouteLab />
+  <ProblemSection />
+  <HowSection />
+  <PricingSection />
+  <LimitsSection />
+  <NomadsSection />
+
+  <section
+    id={faqCopy.id}
+    aria-labelledby="faq-heading"
+    class="border-t border-line bg-canvas py-16 sm:py-24"
+  >
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <SectionHeader
+        id="faq-heading"
+        eyebrow={faqCopy.eyebrow}
+        title={faqCopy.title}
+        size="md"
+      />
+      <div class="mt-10">
+        <FaqBlock items={faqCopy.items} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow={ctaBandCopy.eyebrow}
+    title={ctaBandCopy.title}
+    body={ctaBandCopy.body}
+    cta={ctaBandCopy.cta}
+    secondary={ctaBandCopy.secondary}
+  >
+    <span
+      slot="eyebrow"
+      class="inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-canvas-deep"
+    >
+      {ctaBandCopy.eyebrow}
+    </span>
+  </CtaBand>
+</Site>
+
+<script>
+  function initCancelNotice(): void {
+    const banner = document.getElementById('checkout-cancel-notice');
+    const dismissBtn = document.getElementById('dismiss-cancel-notice');
+    if (!banner || !dismissBtn) return;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('checkout') === 'cancel') {
+      banner.hidden = false;
+    }
+
+    if (dismissBtn.dataset.bound === 'true') return;
+    dismissBtn.dataset.bound = 'true';
+    dismissBtn.addEventListener('click', () => {
+      banner.hidden = true;
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('checkout')) {
+        url.searchParams.delete('checkout');
+        window.history.replaceState({}, '', url.toString());
+      }
+    });
+  }
+
+  initCancelNotice();
+  document.addEventListener('astro:after-swap', initCancelNotice);
+</script>

@@ -1,0 +1,66 @@
+---
+import { store } from '../config/site';
+import Site from '../layouts/Site.astro';
+import { thanksCopy } from '../lib/copy';
+---
+<Site
+  title={thanksCopy.title}
+  description={thanksCopy.description}
+  noindex={true}
+>
+  <section class="flex min-h-[70vh] items-center bg-canvas py-16 sm:py-24">
+    <div class="mx-auto w-full max-w-2xl px-4 text-center sm:px-6">
+      <div class="inline-flex items-center gap-2 border border-support/50 bg-surface px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider text-support">
+        <span class="h-2 w-2 bg-support" aria-hidden="true"></span>
+        <span>{thanksCopy.badge}</span>
+      </div>
+
+      <h1 class="mt-6 font-display text-3xl font-black tracking-tight text-ink sm:text-5xl">
+        {thanksCopy.heading}
+      </h1>
+
+      <p class="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
+        {thanksCopy.lede}
+      </p>
+
+      <dl class="mt-10 divide-y divide-line border border-line bg-surface p-6 text-left">
+        {thanksCopy.rows.map((row) => (
+          <div class="flex flex-col gap-1 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+            <dt class="shrink-0 font-mono text-xs uppercase tracking-wider text-ink-faint">
+              {row.label}
+            </dt>
+            <dd class="text-sm text-ink sm:text-right">
+              {row.value === store.supportEmail ? (
+                <a
+                  href={`mailto:${store.supportEmail}`}
+                  data-contact-cta="thanks"
+                  class="font-mono text-accent underline underline-offset-4 transition-colors hover:text-accent-bright"
+                >
+                  {store.supportEmail}
+                </a>
+              ) : (
+                row.value
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-8 flex justify-center">
+        <a
+          href="/"
+          class="inline-flex min-h-[44px] items-center justify-center border border-accent bg-accent px-6 py-3 text-sm font-bold text-canvas shadow-[4px_4px_0_0_var(--color-ink)] transition-colors hover:bg-accent-bright"
+        >
+          {thanksCopy.homeLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<script>
+  import { trackPendingPurchase } from '../lib/pixel';
+
+  trackPendingPurchase();
+  document.addEventListener('astro:after-swap', trackPendingPurchase);
+</script>
