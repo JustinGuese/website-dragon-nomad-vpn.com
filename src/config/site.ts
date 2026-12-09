@@ -1,0 +1,48 @@
+import { defineSiteConfig } from '@justinguese/astro-kit/lib/site';
+
+export const FUNNEL_SITE = 'dragonnomad';
+export const FUNNEL_API =
+  import.meta.env.PUBLIC_FUNNEL_API || 'https://ecommerce-api.datafortress.cloud';
+
+export function apiUrl(path: string): string {
+  const base = FUNNEL_API.replace(/\/+$/, '');
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  return `${base}${cleanPath}`;
+}
+
+export const PRICE = {
+  amount: 9.99,
+  currency: 'EUR',
+  display: '€9.99',
+  period: 'month',
+} as const;
+
+export const TRIAL_DAYS = 7;
+export const PRODUCT_SLUG = 'monthly';
+
+export const store = {
+  supportEmail: 'info@dragon-nomad-vpn.com',
+  legal: {
+    entity: 'DataFortress.cloud GmbH',
+    address: 'Gewerbestraße 13, 82064 Straßlach-Dingharting',
+    country: 'Germany',
+    representative: 'Justin Guese',
+    registerCourt: 'Amtsgericht München',
+    registerNumber: 'HRB 307721',
+    vatId: 'DE345185498',
+  },
+};
+
+export const site = defineSiteConfig({
+  name: 'Dragon Nomad VPN',
+  legalName: 'DataFortress.cloud GmbH',
+  url: 'https://dragon-nomad-vpn.com',
+  description:
+    'A custom Singapore-to-exit relay with TCP acceleration for remote workers on congested Southeast Asian routes. 7-day free trial, then €9.99/month.',
+  locale: 'en_US',
+  lang: 'en',
+  privacyHref: '/privacy',
+  ogImage: '/og-image.svg',
+  ga4Id: import.meta.env.PUBLIC_GA4_ID || undefined,
+  metaPixelId: import.meta.env.PUBLIC_META_PIXEL_ID || undefined,
+});

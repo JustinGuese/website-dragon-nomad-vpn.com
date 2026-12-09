@@ -1,0 +1,92 @@
+---
+interface Props {
+  slug: string;
+  label: string;
+  track: string;
+  class?: string;
+}
+
+const { slug, label, track, class: className = '' } = Astro.props;
+---
+<div class="buy-button-wrapper">
+  <button
+    type="button"
+    data-buy={slug}
+    data-cta={track}
+    class:list={['buy-button', className]}
+  >
+    <span class="buy-button__text">{label}</span>
+  </button>
+  <span class="buy-error" aria-live="polite"></span>
+</div>
+
+<style>
+  .buy-button-wrapper {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .buy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.95rem 1.75rem;
+    background-color: var(--color-accent);
+    color: var(--color-canvas);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    border: 1.5px solid var(--color-accent);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      transform 0.15s ease,
+      opacity 0.15s ease;
+  }
+
+  .buy-button:hover:not(:disabled) {
+    background-color: var(--color-accent-bright);
+    border-color: var(--color-accent-bright);
+    box-shadow: 2px 2px 0 0 var(--color-ink);
+    transform: translate(2px, 2px);
+  }
+
+  .buy-button:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 0 var(--color-ink);
+  }
+
+  .buy-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .buy-error {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-signal);
+    min-height: 1.25em;
+    text-align: center;
+  }
+
+  .buy-error:empty {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .buy-button {
+      transition: none;
+    }
+    .buy-button:hover:not(:disabled),
+    .buy-button:active:not(:disabled) {
+      transform: none;
+    }
+  }
+</style>

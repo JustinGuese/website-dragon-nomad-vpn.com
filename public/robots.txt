@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /thanks
+Disallow: /*?checkout=
+
+Sitemap: https://dragon-nomad-vpn.com/sitemap-index.xml

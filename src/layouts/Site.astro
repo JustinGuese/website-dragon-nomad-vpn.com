@@ -1,0 +1,112 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+
+import Attribution from '@justinguese/astro-kit/Attribution.astro';
+import Consent from '@justinguese/astro-kit/Consent.astro';
+import CookieBanner from '@justinguese/astro-kit/CookieBanner.astro';
+import FunnelTracking from '@justinguese/astro-kit/FunnelTracking.astro';
+import SeoHead from '@justinguese/astro-kit/SeoHead.astro';
+import StickyCta from '@justinguese/astro-kit/StickyCta.astro';
+import { organizationSchema } from '@justinguese/astro-kit/lib/seo';
+
+import Grain from '../components/Grain.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { site } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+}
+
+const {
+  title = `${site.name} — Clean route via Singapore`,
+  description = site.description,
+  image = site.ogImage,
+  noindex = false,
+  schemas = [],
+} = Astro.props;
+
+const baseSchemas: Record<string, unknown>[] = [
+  organizationSchema({
+    name: site.name,
+    url: site.url,
+    description: site.description,
+  }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: site.name,
+    url: site.url,
+    description: site.description,
+  },
+  ...schemas,
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <SeoHead
+      title={title}
+      description={description}
+      siteName={site.name}
+      locale={site.locale}
+      image={image}
+      noindex={noindex}
+      schemas={baseSchemas}
+    />
+
+    <!-- MUST come after SeoHead and before anything that calls gtag. -->
+    <Consent ga4Id={site.ga4Id} metaPixelId={site.metaPixelId} />
+
+    <slot name="head" />
+  </head>
+  <body class="bg-canvas text-ink font-sans antialiased flex flex-col min-h-screen">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <SiteHeader />
+    <main id="main-content" class="flex-grow">
+      <slot />
+    </main>
+    <SiteFooter />
+    <Grain />
+
+    <CookieBanner
+      privacyHref={site.privacyHref}
+      strings={{
+        message:
+          'We use browser storage to save your cookie choice and only load optional measurement and advertising cookies if you accept.',
+        privacyLinkLabel: 'Privacy policy',
+        acceptLabel: 'Accept all',
+        declineLabel: 'Decline all',
+        regionLabel: 'Cookie consent',
+      }}
+    />
+
+    <StickyCta
+      href="/#start"
+      cta="sticky"
+      strings={{
+        ctaLabel: 'Start free for 7 days',
+        note: '7 days free · €9.99/month · cancel anytime',
+      }}
+      hideNear={['start']}
+    />
+
+    <Attribution />
+    <FunnelTracking />
+
+    <script>
+      import '../scripts/buy';
+    </script>
+  </body>
+</html>
