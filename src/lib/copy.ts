@@ -256,3 +256,15 @@ export const speedBarsCopy = {
   footnote:
     'We did not benchmark a specific provider: the loss sits on your ISP’s route, before any VPN. One ISP, one city; uploads and UDP/QUIC are not accelerated.',
 } as const;
+
+export const videoCopy = {
+  id: 'video-heading',
+  eyebrow: '20 seconds, from Da Nang',
+  title: 'Watch the evening call freeze, and what changes.',
+  src: '/media/ugc-vpn.mp4',
+  poster: '/media/ugc-vpn-poster.jpg',
+  ariaLabel:
+    'Short video: a nomad in Da Nang at 9pm, 15–27% packet loss to Europe, then the same Wi-Fi through the Singapore relay.',
+  caption:
+    'Measured on Viettel in Da Nang, evenings. We did not benchmark a specific VPN provider; your results will vary.',
+} as const;
