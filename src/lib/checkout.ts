@@ -35,7 +35,7 @@ export type CheckoutResult = { ok: true } | { ok: false; message: string };
  * Initiates a Stripe checkout session for `slug` through the funnel API.
  * Sends `event_id` and `_fbp`/`_fbc` so backend CAPI and browser Pixel deduplicate.
  */
-export async function startCheckout(slug: string): Promise<CheckoutResult> {
+export async function startCheckout(slug: string, email: string): Promise<CheckoutResult> {
   const eventId = crypto.randomUUID();
   const fbp = readCookie('_fbp');
   const fbc = readCookie('_fbc');
@@ -51,6 +51,7 @@ export async function startCheckout(slug: string): Promise<CheckoutResult> {
       body: JSON.stringify({
         site: FUNNEL_SITE,
         produkt: slug,
+        email,
         event_id: eventId,
         fbp,
         fbc,

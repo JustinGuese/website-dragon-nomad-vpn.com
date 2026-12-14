@@ -215,6 +215,12 @@ export const cancelNoticeCopy = {
   dismissLabel: 'Dismiss',
 };
 
+export const buyCopy = {
+  emailLabel: 'Your email',
+  emailPlaceholder: 'you@example.com',
+  note: 'Next: card details on Stripe, €0 today. We use your email for your trial, including if you do not finish signing up.',
+};
+
 export const thanksCopy = {
   title: 'Trial started — Dragon Nomad VPN',
   description: 'Your 7-day free trial for Dragon Nomad VPN is active.',

@@ -1,4 +1,6 @@
 ---
+import { buyCopy } from '../lib/copy';
+
 interface Props {
   slug: string;
   label: string;
@@ -8,17 +10,30 @@ interface Props {
 
 const { slug, label, track, class: className = '' } = Astro.props;
 ---
-<div class="buy-button-wrapper">
+<!-- The input has no `name`, so a submit without JS never puts the address in the URL. -->
+<form class="buy-button-wrapper" data-buy={slug}>
+  <label class="buy-label" for={`buy-email-${track}`}>{buyCopy.emailLabel}</label>
+  <input
+    id={`buy-email-${track}`}
+    class="buy-email"
+    type="email"
+    autocomplete="email"
+    inputmode="email"
+    pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+    placeholder={buyCopy.emailPlaceholder}
+    required
+  />
+  <button type="button" class="buy-suggest" hidden></button>
   <button
-    type="button"
-    data-buy={slug}
+    type="submit"
     data-cta={track}
     class:list={['buy-button', className]}
   >
     <span class="buy-button__text">{label}</span>
   </button>
+  <p class="buy-note">{buyCopy.note}</p>
   <span class="buy-error" aria-live="polite"></span>
-</div>
+</form>
 
 <style>
   .buy-button-wrapper {
@@ -26,6 +41,50 @@ const { slug, label, track, class: className = '' } = Astro.props;
     flex-direction: column;
     gap: 0.5rem;
     width: 100%;
+  }
+
+  .buy-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-align: left;
+  }
+
+  .buy-email {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    /* 16px keeps iOS from zooming the page on focus. */
+    font-size: 1rem;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    border: 1.5px solid var(--color-ink);
+    border-radius: 0;
+    margin-bottom: 0.35rem;
+  }
+
+  .buy-email:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+
+  .buy-suggest {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-accent);
+    background: none;
+    border: 0;
+    padding: 0.35rem 0;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .buy-note {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    opacity: 0.8;
+    text-align: center;
+    margin: 0.25rem 0 0;
   }
 
   .buy-button {

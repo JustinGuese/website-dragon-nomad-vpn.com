@@ -39,6 +39,7 @@ import { FUNNEL_API, store, site } from '../config/site';
     When you start a free trial or subscription checkout, our frontend sends a session request to <code>ecommerce-api.datafortress.cloud</code> containing:
   </p>
   <ul>
+    <li>The email address you enter before checkout</li>
     <li>Site identifier and selected plan (<code>dragonnomad</code>, <code>monthly</code>)</li>
     <li>Generated checkout/event identifier (<code>event_id</code>)</li>
     <li>Page URL (<code>page</code>) and cookie consent status (<code>ads_consent</code>)</li>
@@ -47,7 +48,7 @@ import { FUNNEL_API, store, site } from '../config/site';
     <li>IP address and browser User-Agent from the HTTP request</li>
   </ul>
   <p>
-    Your email address, payment method, and billing details are collected directly on <strong>Stripe</strong>'s hosted checkout page to create and manage your 7-day free trial and €9.99/month subscription. Stripe sends us your email address and subscription/payment confirmation so we can provision access and handle billing support.
+    We store the email address you enter with your checkout record, pass it to Stripe, and use it for your trial, including to contact you if you do not finish signing up (Art. 6(1)(b) GDPR). You can ask us to delete it at any time. Your payment method and billing details are collected directly on <strong>Stripe</strong>'s hosted checkout page to create and manage your 7-day free trial and €9.99/month subscription. Stripe sends us your email address and subscription/payment confirmation so we can provision access and handle billing support.
   </p>
   <p>
     If you contact us at <a href={`mailto:${store.supportEmail}`}>{store.supportEmail}</a>, we process your email address and message content to respond to your request.
