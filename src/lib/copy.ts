@@ -226,7 +226,7 @@ export const thanksCopy = {
   description: 'Your 7-day free trial for Dragon Nomad VPN is active.',
   badge: 'Subscription confirmed',
   heading: 'Your 7-day free trial is active.',
-  lede: 'Your Stripe receipt and billing details are on their way to your email.',
+  lede: 'We have emailed you a few setup questions: reply so we can set up your access. Check spam if you do not see it. Stripe sends your receipt separately.',
   rows: [
     { label: 'Plan', value: `Dragon Nomad VPN — ${TRIAL_DAYS}-day free trial, then ${PRICE.display}/${PRICE.period}` },
     { label: 'Receipt & billing', value: 'Sent directly by Stripe. Cancel anytime in the customer portal (link in the footer).' },
