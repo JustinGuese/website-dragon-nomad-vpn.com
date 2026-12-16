@@ -13,7 +13,7 @@ export const heroCopy = {
   headlineEngineered: 'Engineered for digital nomads in Southeast Asia working with Europe & the US.',
   sub: `Free ${TRIAL_DAYS}-day trial, exit nodes in all European and American countries, ${PRICE.display}/${PRICE.period} after the trial.`,
   ctaLabel: `Start free for ${TRIAL_DAYS} days`,
-  ctaHref: '#start',
+  ctaHref: '#trial',
   ctaTrack: 'hero',
   note: `${TRIAL_DAYS} days free · cancel anytime`,
   secondaryLabel: 'See the difference live ↓',
@@ -206,7 +206,7 @@ export const ctaBandCopy = {
   eyebrow: `${TRIAL_DAYS}-day free trial`,
   title: 'Test the Singapore relay on your evening route.',
   body: `Exit nodes in all European and American countries. ${TRIAL_DAYS} days free, then ${PRICE.display}/${PRICE.period}, cancel anytime.`,
-  cta: { label: `Start free for ${TRIAL_DAYS} days`, href: '#start', track: 'band' },
+  cta: { label: `Start free for ${TRIAL_DAYS} days`, href: '#trial', track: 'band' },
   secondary: { label: 'Open Route Lab', href: '#route-lab', track: 'band-secondary' },
 };
 

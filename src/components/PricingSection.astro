@@ -52,7 +52,8 @@ import BuyButton from './BuyButton.astro';
         ))}
       </ul>
 
-      <div class="mt-6">
+      <!-- Every "Start free" button lands here; #start stays the section for nav and the cancel URL. -->
+      <div id="trial" class="mt-6 scroll-mt-10">
         <BuyButton
           slug={pricingCopy.slug}
           label={pricingCopy.ctaLabel}
